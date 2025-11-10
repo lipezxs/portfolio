@@ -25,7 +25,7 @@ export function ContactSection() {
       icon: MapPin,
       label: "Localização",
       value: "Brasília DF, Brasil",
-      href: "#",
+      href: "",
     },
   ]
 

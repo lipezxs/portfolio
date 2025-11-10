@@ -40,7 +40,7 @@ export function AboutSection() {
                 projeto e mantendo-me atualizado com as últimas tendências do desenvolvimento web.
               </p>
               <p className="text-base md:text-lg lg:text-xl text-muted-foreground leading-relaxed">
-                Trabalho com tecnologias modernas como React, TypeScript, Next.js e muito mais, sempre priorizando a
+                Trabalho com tecnologias modernas como React, TypeScript, Next.js, JAVA, Docker, MySQL e muito mais, sempre priorizando a
                 experiência do usuário e a qualidade do código.
               </p>
 

@@ -12,18 +12,11 @@ export function HeroSection() {
     }
   }
 
-  const downloadCV = () => {
-    // Aqui você pode colocar o link do seu CV hospedado
-    const link = document.createElement("a")
-    link.href = "/cv-felipe-alves.pdf" // Coloque seu CV na pasta public
-    link.download = "CV-Felipe-Alves.pdf"
-    document.body.appendChild(link)
-    link.click()
-    document.body.removeChild(link)
-  }
-
   return (
-    <section id="inicio" className="min-h-screen flex items-center justify-center relative overflow-hidden pt-16">
+    <section
+      id="inicio"
+      className="min-h-[86vh] flex items-center justify-center relative overflow-hidden pt-12"
+    >
       {/* Background decoration */}
       <div className="absolute inset-0 -z-10">
         <div className="absolute top-1/4 left-1/4 w-64 h-64 md:w-96 md:h-96 bg-primary/20 rounded-full blur-3xl animate-float" />
@@ -66,6 +59,7 @@ export function HeroSection() {
             <SocialLinks size="lg" />
           </div>
 
+          {/* Button */}
           <div
             className="animate-slide-up opacity-0 flex flex-col sm:flex-row items-center justify-center gap-4"
             style={{ animationDelay: "0.6s" }}
@@ -78,8 +72,6 @@ export function HeroSection() {
               Conheça meu trabalho
               <ArrowDown className="ml-2 h-5 w-5 animate-bounce group-hover:translate-y-1 transition-transform" />
             </Button>
-
-            {/* Download CV button removed */}
           </div>
         </div>
       </div>

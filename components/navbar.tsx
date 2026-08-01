@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react"
 import { Moon, Sun, Menu, X } from "lucide-react"
 import { useTheme } from "next-themes"
+import { motion, useScroll, useSpring } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
@@ -11,6 +12,9 @@ export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const { theme, setTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
+
+  const { scrollYProgress } = useScroll()
+  const scaleX = useSpring(scrollYProgress, { stiffness: 300, damping: 40, restDelta: 0.001 })
 
   useEffect(() => {
     setMounted(true)
@@ -97,6 +101,12 @@ export function Navbar() {
             </div>
           </div>
         </div>
+
+        {/* Barra de progresso de leitura */}
+        <motion.div
+          className="h-[2px] bg-gradient-to-r from-primary to-accent origin-left"
+          style={{ scaleX }}
+        />
       </nav>
 
       {/* Mobile Menu */}

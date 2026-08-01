@@ -4,6 +4,8 @@ import { Inter } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
+import { Toaster } from "@/components/ui/sonner"
+import { CursorGlow } from "@/components/cursor-glow"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -39,7 +41,9 @@ export default function RootLayout({
     <html lang="pt-BR" suppressHydrationWarning>
       <body className={`${inter.className} font-sans antialiased`}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          <CursorGlow />
           {children}
+          <Toaster position="bottom-right" richColors />
           <Analytics />
         </ThemeProvider>
       </body>

@@ -1,6 +1,7 @@
 "use client"
 
 import { Card } from "@/components/ui/card"
+import { ScrollReveal, StaggerGroup, StaggerItem } from "@/components/scroll-reveal"
 import {
   Atom,
   FileType,
@@ -40,34 +41,30 @@ export function SkillsSection() {
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
-
           {/* Title */}
-          <div className="text-center mb-12 md:mb-16">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 md:mb-6">Conhecimentos</h2>
-            <div className="w-20 h-1 bg-gradient-to-r from-primary to-accent mx-auto rounded-full" />
-            <p className="text-base md:text-lg text-muted-foreground mt-4 md:mt-6 max-w-2xl mx-auto">
-              Tecnologias e ferramentas que domino para criar soluções incríveis
-            </p>
-          </div>
+          <ScrollReveal direction="up">
+            <div className="text-center mb-12 md:mb-16">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 md:mb-6">Conhecimentos</h2>
+              <div className="w-20 h-1 bg-gradient-to-r from-primary to-accent mx-auto rounded-full" />
+              <p className="text-base md:text-lg text-muted-foreground mt-4 md:mt-6 max-w-2xl mx-auto">
+                Tecnologias e ferramentas que domino para criar soluções incríveis
+              </p>
+            </div>
+          </ScrollReveal>
 
           {/* Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8">
-            {skills.map((skill, index) => (
-              <Card
-                key={skill.name}
-                className="p-6 md:p-8 hover:shadow-xl hover:shadow-primary/20 transition-all duration-300 hover:-translate-y-2 border-border/50 bg-card/80 backdrop-blur-sm group flex flex-col items-center justify-center text-center min-h-[140px] md:min-h-[160px]"
-                style={{
-                  animation: `scale-in 0.5s ease-out ${index * 0.05}s forwards`,
-                  opacity: 0,
-                }}
-              >
-                <div className="mb-4 transform group-hover:scale-110 transition-transform duration-300">
-                  {skill.icon}
-                </div>
-                <h3 className="text-base md:text-lg font-semibold">{skill.name}</h3>
-              </Card>
+          <StaggerGroup className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8">
+            {skills.map((skill) => (
+              <StaggerItem key={skill.name}>
+                <Card className="p-6 md:p-8 hover:shadow-xl hover:shadow-primary/20 transition-all duration-300 hover:-translate-y-2 border-border/50 bg-card/80 backdrop-blur-sm group flex flex-col items-center justify-center text-center min-h-[140px] md:min-h-[160px] cursor-default">
+                  <div className="mb-4 transform group-hover:scale-110 group-hover:-rotate-6 transition-transform duration-300">
+                    {skill.icon}
+                  </div>
+                  <h3 className="text-base md:text-lg font-semibold">{skill.name}</h3>
+                </Card>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGroup>
         </div>
       </div>
     </section>

@@ -3,6 +3,7 @@
 import { ArrowDown } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { SocialLinks } from "@/components/social-links"
+import { MagneticButton } from "@/components/magnetic-button"
 
 export function HeroSection() {
   const scrollToNext = () => {
@@ -64,14 +65,16 @@ export function HeroSection() {
             className="animate-slide-up opacity-0 flex flex-col sm:flex-row items-center justify-center gap-4"
             style={{ animationDelay: "0.6s" }}
           >
-            <Button
-              onClick={scrollToNext}
-              size="lg"
-              className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-full px-8 py-6 text-base md:text-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 group w-full sm:w-auto"
-            >
-              Conheça meu trabalho
-              <ArrowDown className="ml-2 h-5 w-5 animate-bounce group-hover:translate-y-1 transition-transform" />
-            </Button>
+            <MagneticButton>
+              <Button
+                onClick={scrollToNext}
+                size="lg"
+                className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-full px-8 py-6 text-base md:text-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 group w-full sm:w-auto"
+              >
+                Conheça meu trabalho
+                <ArrowDown className="ml-2 h-5 w-5 animate-bounce group-hover:translate-y-1 transition-transform" />
+              </Button>
+            </MagneticButton>
           </div>
         </div>
       </div>

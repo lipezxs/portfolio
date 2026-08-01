@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: portfolio-backend
+
+server:
+  port: ${PORT:8080}
+
+# Integração com o Resend (https://resend.com).
+# Preencha estes valores no seu .env (veja .env.example) — nenhum código
+# precisa ser alterado, basta configurar as variáveis de ambiente.
+resend:
+  api-key: ${RESEND_API_KEY:}
+  from-email: ${RESEND_FROM_EMAIL:onboarding@resend.dev}
+  to-email: ${RESEND_TO_EMAIL:}
+  base-url: ${RESEND_BASE_URL:https://api.resend.com}
+
+# Origens autorizadas a chamar a API (separadas por vírgula).
+# Em produção, troque/adicione o domínio real do seu portfólio.
+app:
+  cors:
+    allowed-origins: ${ALLOWED_ORIGINS:http://localhost:3000}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+logging:
+  level:
+    com.felipealves.portfolio: INFO

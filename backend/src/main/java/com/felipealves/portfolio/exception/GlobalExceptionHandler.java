@@ -29,7 +29,7 @@ public class GlobalExceptionHandler {
         return ResponseEntity.badRequest().body(ApiResponse.error(message));
     }
 
-    /** Falha ao enviar o email (Resend indisponível, chave inválida, etc). */
+    /** Falha ao enviar o email (Resend indisponível, chave inválida, etc). A mensagem já foi salva no banco. */
     @ExceptionHandler(EmailSendException.class)
     public ResponseEntity<ApiResponse> handleEmailSend(EmailSendException ex) {
         log.error("Falha ao enviar email via Resend: {}", ex.getMessage(), ex);

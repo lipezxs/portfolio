@@ -1,7 +1,7 @@
 package com.felipealves.portfolio.dto;
 
 /**
- * Formato padronizado de resposta para todos os endpoints da API,
+ * Formato padronizado de resposta para os endpoints de escrita da API,
  * consumido pelo frontend em lib/api.ts.
  */
 public record ApiResponse(boolean success, String message) {

@@ -2,6 +2,31 @@ spring:
   application:
     name: portfolio-backend
 
+  # --- Banco de dados (MySQL) ---
+  # Preencha DB_HOST/DB_PORT/DB_NAME/DB_USERNAME/DB_PASSWORD no seu .env.
+  # Valores abaixo já funcionam de imediato com o docker-compose.yml incluso.
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:portfolio}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&createDatabaseIfNotExist=true
+    username: ${DB_USERNAME:portfolio_user}
+    password: ${DB_PASSWORD:portfolio_pass}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    # O schema é controlado pelo Flyway (migrations). Hibernate só valida
+    # se as entidades batem com as tabelas — nunca gera/altera DDL sozinho.
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+    show-sql: false
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
 server:
   port: ${PORT:8080}
 
@@ -14,17 +39,23 @@ resend:
   to-email: ${RESEND_TO_EMAIL:}
   base-url: ${RESEND_BASE_URL:https://api.resend.com}
 
-# Origens autorizadas a chamar a API (separadas por vírgula).
-# Em produção, troque/adicione o domínio real do seu portfólio.
 app:
+  # Origens autorizadas a chamar a API (separadas por vírgula).
+  # Em produção, troque/adicione o domínio real do seu portfólio.
   cors:
     allowed-origins: ${ALLOWED_ORIGINS:http://localhost:3000}
+  # Chave usada para proteger GET /api/contact/messages (header X-Admin-Key).
+  admin:
+    api-key: ${ADMIN_API_KEY:}
 
 management:
   endpoints:
     web:
       exposure:
         include: health
+  endpoint:
+    health:
+      show-details: never
 
 logging:
   level:

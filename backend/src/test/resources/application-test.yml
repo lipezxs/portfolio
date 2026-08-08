@@ -1,0 +1,28 @@
+# Ativado automaticamente pelos testes (@ActiveProfiles("test") / spring.profiles.active=test).
+# Usa H2 em memória com o schema gerado direto das entidades, então os
+# testes não dependem de MySQL nem das migrações Flyway (que são
+# MySQL-specific). O Flyway "real" continua sendo validado manualmente
+# rodando a aplicação contra um MySQL de verdade (ver docker-compose.yml).
+spring:
+  datasource:
+    url: jdbc:h2:mem:portfolio_test;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+  flyway:
+    enabled: false
+
+resend:
+  api-key: test-key
+  from-email: test@example.com
+  to-email: test@example.com
+
+app:
+  cors:
+    allowed-origins: http://localhost:3000
+  admin:
+    api-key: test-admin-key

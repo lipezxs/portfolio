@@ -7,8 +7,8 @@ import org.springframework.validation.annotation.Validated;
 /**
  * Mapeia as propriedades "resend.*" do application.yml (que por sua vez
  * lêem das variáveis de ambiente / .env). Basta preencher o .env com os
- * valores reais para a integração funcionar — nenhum código adicional
- * é necessário.
+ * valores reais para a integração de email funcionar — nenhum código
+ * adicional é necessário.
  */
 @Validated
 @ConfigurationProperties(prefix = "resend")

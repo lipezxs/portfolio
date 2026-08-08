@@ -42,7 +42,7 @@ public class ResendEmailService implements EmailService {
     }
 
     @Override
-    public void sendContactEmail(ContactRequest request) {
+    public String sendContactEmail(ContactRequest request) {
         ResendEmailRequest payload = new ResendEmailRequest(
                 properties.fromEmail(),
                 List.of(properties.toEmail()),
@@ -63,6 +63,7 @@ public class ResendEmailService implements EmailService {
             }
 
             log.info("Email de contato enviado com sucesso. Resend id={}", response.id());
+            return response.id();
         } catch (RestClientException ex) {
             throw new EmailSendException("Falha ao chamar a API do Resend: " + ex.getMessage(), ex);
         }

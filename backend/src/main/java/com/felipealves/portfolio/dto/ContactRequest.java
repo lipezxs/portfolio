@@ -16,6 +16,7 @@ public record ContactRequest(
 
         @NotBlank(message = "O email é obrigatório")
         @Email(message = "Informe um email válido")
+        @Size(max = 255, message = "Email muito longo")
         String email,
 
         @NotBlank(message = "A mensagem é obrigatória")
